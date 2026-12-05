@@ -24,7 +24,7 @@
 :root { color-scheme: light dark; }
 
 html {
-  background: #6f6f6f;             /* the bench the leaflet is lying on */
+  background: #5c5c5c;             /* the bench the leaflet is lying on */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -117,8 +117,8 @@ nav {
   letter-spacing: .1em;
 }
 
-nav a { margin-right: 1.1rem; display: inline-block; }
-nav a[aria-current] { text-decoration: none; opacity: .55; }
+nav a { margin-right: 1.1rem; display: inline-block; padding: .5rem 0; }
+nav a[aria-current] { text-decoration: none; opacity: .7; }
 
 /* The foot of the sheet: the form number at one end, the imprint at the other,
    exactly as the leaflet sets it -- and stacked rather than truncated when
@@ -147,3 +147,14 @@ footer hr { margin-bottom: .55rem; width: 100%; }
     box-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 18px 46px rgba(0, 0, 0, .55);
   }
 }
+
+/* The way back to the home page, set on the bench above the sheet. */
+.home {
+  position: absolute; top: 1.1rem; left: 1.25rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+  color: #e9e6df; text-decoration: none;
+}
+.home:hover { opacity: 1; text-decoration: underline; }
+h1 a { text-decoration: none; }
+.effective { font-size: .78rem; font-weight: 600; letter-spacing: .06em; opacity: .8; }
+main { position: relative; }

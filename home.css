@@ -1,0 +1,233 @@
+/*  Samatic, the home page.
+ *
+ *  The referent is the room the projector runs in. The page is dark the way
+ *  the room is dark, and the only colour on it is in the photographs, because
+ *  the machine itself is grayscale and only the slide is in colour.
+ *
+ *  Three surfaces, each from the app or its store boards:
+ *    room   #0e0e0d  the dark the screen hangs in
+ *    board  #cccdd1  the App Store boards' grey
+ *    paper  #dad6ce  the leaflet's stock (Ink.paper, warmed)
+ *  Two faces: Helvetica Neue Condensed Bold for headlines, as on the store
+ *  boards; Helvetica Neue for everything else. Both ship with Apple devices.
+ *  Nothing is fetched from anyone else.
+ */
+
+:root {
+  --room: #0e0e0d;
+  --room-2: #161615;
+  --board: #cccdd1;
+  --paper: #dad6ce;
+  --ink: #17150f;
+  --light: #ece9e2;
+  --dim: rgba(236, 233, 226, .62);
+  --rule: rgba(236, 233, 226, .18);
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cond: "HelveticaNeue-CondensedBold", "Helvetica Neue Condensed Bold", "Helvetica Neue", "Arial Narrow", Helvetica, Arial, sans-serif;
+  --wrap: 72rem;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--room);
+  color: var(--light);
+  font: 400 1rem/1.55 var(--sans);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 0; padding: .6rem 1rem; background: var(--light); color: var(--room); z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+/* --- type ---------------------------------------------------------------- */
+
+.display {
+  font-family: var(--cond);
+  font-stretch: condensed;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: .95;
+  margin: 0;
+}
+h1.display { font-size: clamp(2.8rem, 9vw, 6.5rem); text-align: center; }
+h2.display { font-size: clamp(2.2rem, 5.6vw, 4.2rem); max-width: 16ch; margin-bottom: 1.6rem; }
+h3.display.small { font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 1rem; max-width: 18ch; }
+.ink { color: var(--ink); }
+
+.label {
+  font: 700 .72rem/1 var(--sans);
+  letter-spacing: .2em;
+  margin: 0 0 1rem;
+  opacity: .8;
+}
+
+.body { font-size: 1.06rem; max-width: 36rem; margin: 0 0 1rem; }
+.dim { color: var(--dim); }
+
+/* --- nav ----------------------------------------------------------------- */
+
+.nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .85rem clamp(1.25rem, 5vw, 3rem);
+  background: rgba(14, 14, 13, .92);
+  border-bottom: 1px solid var(--rule);
+}
+@supports (backdrop-filter: blur(1px)) { .nav { background: rgba(14, 14, 13, .78); backdrop-filter: blur(14px); } }
+.brand { display: flex; align-items: baseline; gap: .7rem; text-decoration: none; }
+.brand .word { font: 800 1.05rem/1 var(--sans); letter-spacing: .24em; }
+.brand .model { font: 600 .62rem/1 var(--sans); letter-spacing: .12em; opacity: .7; }
+.links { display: flex; gap: 1.4rem; margin-left: auto; }
+.links a { font: 600 .78rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; opacity: .82; }
+.links a:hover { opacity: 1; text-decoration: underline; }
+.get {
+  font: 700 .78rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  padding: .65rem 1rem; border-radius: 999px; background: var(--light); color: var(--room);
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+@media (max-width: 760px) {
+  .links { display: none; }
+  .get { margin-left: auto; }
+  .brand .model { display: none; }
+}
+
+/* --- hero: the screen, with the lamp coming up --------------------------- */
+
+.hero {
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 3rem) clamp(3.5rem, 8vw, 6.5rem);
+  display: grid; justify-items: center; text-align: center;
+}
+.screen { margin: 0 0 clamp(2rem, 5vw, 3.5rem); width: min(100%, 58rem); position: relative; }
+.screen img { width: 100%; animation: lamp 2.4s steps(1, end) both; }
+/* The light the screen throws back into the room: physical light, so a falloff, not a glow on the type. */
+.screen::after {
+  content: ""; position: absolute; inset: -12% -8% -30%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(236, 228, 214, .10), transparent);
+  animation: spill 2.4s ease-out both;
+}
+@keyframes lamp {
+  0% { filter: brightness(.08); } 18% { filter: brightness(.45); } 24% { filter: brightness(.2); }
+  40% { filter: brightness(.75); } 52% { filter: brightness(.62); } 70%, 100% { filter: none; }
+}
+@keyframes spill { from { opacity: 0; } to { opacity: 1; } }
+.lede { font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 34rem; margin: 1.4rem auto 2rem; color: var(--dim); }
+.actions { display: grid; gap: .8rem; justify-items: center; margin: 0; }
+.button {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.6rem; border-radius: 999px;
+  background: var(--light); color: var(--room); text-decoration: none;
+  font: 700 .95rem/1 var(--sans); letter-spacing: .04em;
+}
+.button:hover { background: #fff; }
+.fine { font-size: .82rem; color: var(--dim); }
+
+/* --- sections ------------------------------------------------------------ */
+
+section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+.board { background: var(--board); color: var(--ink); }
+.paper { background: var(--paper); color: var(--ink); }
+.tray, .private { background: var(--room); }
+.duo { background: var(--room-2); }
+
+.two { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .two { grid-template-columns: 1.05fr 1fr; } }
+.paper .two { grid-template-columns: 1fr; }
+@media (min-width: 860px) { .paper .two { grid-template-columns: .8fr 1.2fr; } }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; max-width: 34rem; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 2.6rem; font-size: 1.04rem; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: -.05rem;
+  font: 700 1.5rem/1 var(--cond); font-stretch: condensed;
+}
+.pair { display: flex; align-items: flex-end; gap: 1rem; justify-content: center; }
+.pair .phone { width: 72%; max-width: 23rem; }
+.paper .phone { max-width: 22rem; margin: 0 auto; }
+
+/* --- the tray: a slide show worked by its own clicker -------------------- */
+
+.projector { display: grid; gap: 2rem; align-items: center; margin-top: 1rem; }
+@media (min-width: 860px) { .projector { grid-template-columns: 1fr auto; } }
+.gate {
+  background: #050505; border: 1px solid var(--rule); border-radius: 4px;
+  aspect-ratio: 16 / 9; display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 4rem);
+  position: relative; overflow: hidden;
+}
+.slides { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; width: 100%; }
+.slides .n { display: block; font: 700 clamp(2.6rem, 8vw, 5.5rem)/1 var(--cond); font-stretch: condensed; margin-bottom: .6rem; }
+.slides p { margin: 0; max-width: 32rem; font-size: clamp(1rem, 2vw, 1.25rem); color: var(--dim); }
+
+/* With the script, one slide in the gate at a time. Without it, all six as a list. */
+.js .slides { display: block; }
+.js .slides li { display: none; }
+.js .slides li.on { display: block; animation: settle .5s ease-out; }
+.js .gate.dark { background: #000; }
+.js .gate.dark .slides { visibility: hidden; }
+@keyframes settle { from { filter: blur(3px); opacity: .55; } to { filter: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .slides li.on { animation: none; }
+  .screen img, .screen::after { animation: none; }
+}
+
+.clicker {
+  display: grid; grid-template-columns: auto auto; gap: 1rem 1.2rem; justify-items: center;
+  background: #1c1c1b; border: 1px solid var(--rule); border-radius: 22px; padding: 1.3rem 1.5rem 1.6rem;
+}
+.clicker[hidden] { display: none; }
+.count {
+  grid-column: 1 / -1; font: 700 1.1rem/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em;
+  background: #050505; padding: .55rem .9rem; border-radius: 5px; color: var(--light);
+}
+.dome {
+  width: 76px; height: 76px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 4px solid #0a0a0a;
+  background: radial-gradient(circle at 42% 35%, #fbfbf9, #d9d8d3 58%, #b9b8b3);
+  box-shadow: 0 0 0 1px #3a3a38, 0 6px 0 #070707;
+  display: grid; place-items: end center;
+}
+.dome span { transform: translateY(1.6rem); font: 700 .66rem/1 var(--sans); letter-spacing: .14em; color: var(--dim); }
+.dome:active { transform: translateY(3px); box-shadow: 0 0 0 1px #3a3a38, 0 3px 0 #070707; }
+.clicker { padding-bottom: 2.4rem; }
+
+/* --- Duo ----------------------------------------------------------------- */
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.75rem, 3vw, 2.5rem); margin: 2.5rem 0 clamp(3rem, 7vw, 5rem); }
+.row3 figure { margin: 0; }
+.row3 figcaption { font: 600 .74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: 1rem; text-align: center; }
+.ar { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 860px) { .ar { grid-template-columns: 1.35fr 1fr; } }
+
+/* --- leaflet form -------------------------------------------------------- */
+
+.form { margin: 1.6rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .85rem 1.4rem; border-top: 1px solid rgba(23, 21, 15, .45); padding-top: 1.2rem; max-width: 36rem; }
+.form dt { font: 700 .74rem/1.5 var(--sans); letter-spacing: .16em; }
+.form dd { margin: 0; font: 400 .95rem/1.5 ui-monospace, "Courier New", Courier, monospace; }
+@media (max-width: 520px) { .form { grid-template-columns: 1fr; } .form dd { margin-bottom: .6rem; } }
+
+/* --- privacy ------------------------------------------------------------- */
+
+.facts { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0; max-width: 48rem; border-top: 1px solid var(--rule); }
+.facts li { padding: 1.05rem 0; border-bottom: 1px solid var(--rule); font-size: 1.06rem; color: var(--dim); }
+.facts b { color: var(--light); }
+
+/* --- footer -------------------------------------------------------------- */
+
+.foot { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; font-size: .88rem; color: var(--dim); }
+.papers { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: 1.4rem; }
+.papers a { color: var(--light); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.tm { max-width: 46rem; font-size: .78rem; }
+.form-no { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; margin-top: 2rem; }
+
+/* Review fixes */
+.get:focus-visible, .button:focus-visible { outline-color: var(--light); }
+.clicker { justify-self: center; }
+@media (max-width: 600px) { .gate { aspect-ratio: auto; min-height: 12rem; } }
+.links a { padding: .6rem 0; }

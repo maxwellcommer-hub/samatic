@@ -1,58 +1,178 @@
 <!doctype html>
 <!--
-  Samatic — the landing sheet. Served by GitHub Pages at
+  Samatic, the home page. Served by GitHub Pages at
   https://maxwellcommer-hub.github.io/samatic/
-
-  It exists so the three pages that are required to exist have somewhere to be
-  reached from, and so the root of the site is not a 404.
+  Source of truth: docs/site in the Samatic app repository. Every link here is
+  relative except the App Store, so the site works from any address.
+  Nothing is fetched from anyone else: no font file, no script CDN, no
+  analytics, no cookies. See home.css for the design rules.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samatic</title>
-<meta name="description" content="Samatic — a Kodak-era slide projector for your photographs. iPhone is the clicker, Apple TV is the projector.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0e0d">
+<title>Samatic: a slide projector for your photographs</title>
+<meta name="description" content="Samatic turns your iPhone into the clicker and your Apple TV into the projector. Load an album, slide the switch to LAMP, press FOR. No account, no analytics, no tracking. Free, with no in-app purchases.">
+<meta property="og:site_name" content="Samatic">
+<meta property="og:title" content="Samatic: your photos, relived">
+<meta property="og:description" content="A slide projector for the photographs already on your phone. Your iPhone is the clicker. Your Apple TV is the screen.">
+<meta property="og:image" content="https://maxwellcommer-hub.github.io/samatic/img/og.jpg">
+<meta property="og:url" content="https://maxwellcommer-hub.github.io/samatic/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxwellcommer-hub.github.io/samatic/">
+<meta name="apple-itunes-app" content="app-id=6801330211">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<main>
 
-<header>
-  <div class="masthead">
-    <h1>SAMATIC</h1>
-    <span class="model">MODEL 750-C</span>
+<a class="skip" href="#main">Skip to the page</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" aria-label="Samatic home"><span class="word">SAMATIC</span><span class="model">MODEL 750-C</span></a>
+  <div class="links">
+    <a href="#how">How</a>
+    <a href="#duo">iPhone Duo</a>
+    <a href="#privacy">Privacy</a>
+    <a href="support">Support</a>
   </div>
-  <p class="sub">OWNER&rsquo;S LEAFLET</p>
-  <hr class="thick">
+  <a class="get" href="https://apps.apple.com/app/id6801330211">Get Samatic</a>
+</nav>
+
+<main id="main">
+
+<!-- The room, with the lamp coming up. -->
+<header class="hero">
+  <figure class="screen">
+    <img src="img/screen.jpg" width="1186" height="680" alt="The Samatic projection screen on a television, showing a photograph of a waterfall." fetchpriority="high">
+  </figure>
+  <h1 class="display">YOUR PHOTOS, RELIVED.</h1>
+  <p class="lede">A slide projector for the photographs already on your phone. Your iPhone is the clicker. Your Apple TV is the projector and the screen.</p>
+  <p class="actions">
+    <a class="button" href="https://apps.apple.com/app/id6801330211">Get Samatic on the App Store</a>
+    <span class="fine">Free. No in-app purchases, no account, no ads.</span>
+  </p>
 </header>
 
-<p>A slide projector for your photographs. The iPhone is the clicker &mdash;
-it holds the tray and works the controls. The Apple TV is the projector and the
-screen. Throw the switch, press the button, and the tray turns.</p>
+<!-- Two halves of one machine. -->
+<section class="board" id="how" aria-labelledby="how-h">
+  <div class="wrap two">
+    <div>
+      <p class="label">TWO HALVES, ONE MACHINE</p>
+      <h2 class="display ink" id="how-h">The iPhone is the clicker. The Apple TV is the projector.</h2>
+      <ol class="steps">
+        <li><b>Open Samatic on the Apple TV</b> and leave it showing.</li>
+        <li><b>Open it on your iPhone.</b> The phone finds the television by itself, nearby. The cord at the bottom of the clicker shows when the two are joined.</li>
+        <li><b>Load a tray.</b> Tap the label slot and choose an album.</li>
+        <li><b>Slide the switch to LAMP</b> and press FOR. The first picture comes up on the television.</li>
+      </ol>
+    </div>
+    <div class="pair">
+      <img class="phone" src="img/clicker.webp" width="820" height="1143" alt="The Samatic clicker on an iPhone: the lamp switch, the slide counter reading 001 of 006, the FOR and REV buttons, and the FOCUS rocker." loading="lazy">
+    </div>
+  </div>
+</section>
 
-<p>Everything you can see and hear in it is drawn or synthesised as you use it.
-Nothing about you is collected, there is no account, and there is no server
-anywhere in it.</p>
+<!-- The tray: this section is a slide show, worked by its own clicker. -->
+<section class="tray" id="tray" aria-labelledby="tray-h">
+  <div class="wrap">
+    <p class="label">HOW TO WORK IT</p>
+    <h2 class="display" id="tray-h">Nothing is labelled. Everything answers.</h2>
+    <div class="projector" data-projector>
+      <div class="gate" aria-live="polite">
+        <ol class="slides">
+          <li><span class="n">FOR</span><p>The next picture. Each press turns the tray one slot, with the clunk to prove it.</p></li>
+          <li><span class="n">REV</span><p>Back one. The counter in the window keeps your place: 001 of 006.</p></li>
+          <li><span class="n">LAMP</span><p>Push the switch across with your thumb, through FAN to LAMP. The lamp takes a moment to come up to temperature.</p></li>
+          <li><span class="n">FOCUS</span><p>Hold one end to send the picture soft, the other to bring it sharp, the way a real lens does.</p></li>
+          <li><span class="n">AUTO</span><p>The pictures change by themselves. The timer on the leaflet decides how long each one stays up.</p></li>
+          <li><span class="n">OFF</span><p>When the show is over, switch back to OFF.</p></li>
+        </ol>
+      </div>
+      <div class="clicker" hidden>
+        <span class="count" aria-hidden="true"><span data-count>001</span>/006</span>
+        <button class="dome" type="button" data-rev aria-label="Previous slide (REV)"><span>REV</span></button>
+        <button class="dome" type="button" data-for aria-label="Next slide (FOR)"><span>FOR</span></button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>PAPERS</h2>
-<hr>
+<!-- iPhone Duo. -->
+<section class="duo" id="duo" aria-labelledby="duo-h">
+  <div class="wrap">
+    <p class="label">NEW IN 1.1</p>
+    <h2 class="display" id="duo-h">Made for iPhone Duo.</h2>
+    <p class="body">Closed, open flat, or standing like a book, the machine is laid out for each screen and follows its corners.</p>
+    <div class="row3">
+      <figure><img src="img/clicker.webp" width="820" height="1143" alt="Samatic on the closed iPhone Duo: the clicker." loading="lazy"><figcaption>The clicker</figcaption></figure>
+      <figure><img src="img/albums.webp" width="820" height="1143" alt="Samatic on the closed iPhone Duo: choosing an album." loading="lazy"><figcaption>Loading a tray</figcaption></figure>
+      <figure><img src="img/leaflet.webp" width="820" height="1143" alt="Samatic on the closed iPhone Duo: the owner's leaflet." loading="lazy"><figcaption>The leaflet</figcaption></figure>
+    </div>
+    <div class="ar">
+      <img src="img/ar.webp" width="1400" height="1235" alt="An iPhone Duo standing open like a laptop. The top half shows the room through the camera with a slide projected onto the wall; the bottom half is the clicker." loading="lazy">
+      <div>
+        <h3 class="display small">Watch slides land on your walls.</h3>
+        <p class="body">Stand your Duo open like a laptop and the top half becomes the projector's view of your room. Through the back camera, your slides land on the walls, bend round corners and throw shadows off whatever is in the way, the way a real projector does.</p>
+        <p class="body dim">Everything happens on the phone. No frame is recorded, saved or sent anywhere, and the camera is off the moment you fold it another way.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p><a href="privacy"><b>Privacy policy</b></a> &mdash; what the machine reads,
-what it sends, and what it writes down. Which is: your albums, one slide at a
-time to your own television, and three figures on a card.</p>
+<!-- The leaflet. -->
+<section class="paper" id="leaflet" aria-labelledby="leaflet-h">
+  <div class="wrap two">
+    <img class="phone" src="img/leaflet.webp" width="820" height="1143" alt="The owner's leaflet: the timer, sound and vibration boxes and the service record." loading="lazy">
+    <div>
+      <p class="label">THE OWNER'S LEAFLET</p>
+      <h2 class="display ink" id="leaflet-h">Every machine came with one.</h2>
+      <p class="body">There is no settings screen. The leaflet is tucked under the machine with one corner turned down. Pull the corner and it comes out.</p>
+      <dl class="form">
+        <dt>TIMER</dt><dd>How long each slide stays up: 5.5, 8 or 15 seconds, ringed in pen.</dd>
+        <dt>SOUND</dt><dd>Switch it off to run the machine quietly.</dd>
+        <dt>VIBRATION</dt><dd>Switch it off if you'd rather not feel the controls.</dd>
+        <dt>SERVICE RECORD</dt><dd>Shows given, slides projected and hours on the lamp. Kept on your phone and nowhere else.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
-<p><a href="terms"><b>Terms of use</b></a> &mdash; the licence, the notices,
-and who is answerable for what.</p>
-
-<p><a href="support"><b>Support</b></a> &mdash; setting it up, working it, and
-how to reach the person who made it.</p>
-
-<footer>
-  <hr>
-  <span>FORM No. 750-C-1</span>
-  <span>&copy; 2026 MAXWELL COMMER. THIS SHEET AUGUST 2026.</span>
-</footer>
+<!-- Privacy. -->
+<section class="private" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <p class="label">YOUR PHOTOGRAPHS STAY YOURS</p>
+    <h2 class="display" id="privacy-h">Nothing about you is collected.</h2>
+    <ul class="facts">
+      <li><b>No account.</b> Nothing to sign up for or sign in to.</li>
+      <li><b>No server.</b> Your slides go from your phone straight to your own Apple TV, nearby and encrypted, and are gone from it when the show ends.</li>
+      <li><b>No analytics, ads or tracking.</b> The app contains no code from any analytics or advertising company.</li>
+      <li><b>On the phone.</b> The Duo's camera view works out the room on the phone and keeps nothing.</li>
+    </ul>
+    <p class="body">This website is the same: no cookies, no analytics, and nothing loaded from anyone else. <a href="privacy">Read the privacy policy</a>.</p>
+  </div>
+</section>
 
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="papers" aria-label="Papers">
+      <a href="privacy">Privacy policy</a>
+      <a href="terms">Terms of use</a>
+      <a href="support">Support</a>
+      <a href="https://apps.apple.com/app/id6801330211">App Store</a>
+    </nav>
+    <p>Questions: <a href="mailto:maxwell.commer@gmail.com">maxwell.commer@gmail.com</a></p>
+    <p class="tm">Apple, iPhone, Apple TV and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Samatic is not made by Apple and is not affiliated with it. Samatic is an homage to the slide projectors of the 1960s and 70s and is not associated with any maker of photographic equipment.</p>
+    <p class="form-no"><span>FORM No. 750-C-1</span><span>&copy; 2026 MAXWELL COMMER</span></p>
+  </div>
+</footer>
+
+<script src="home.js" defer></script>
 </body>
 </html>
