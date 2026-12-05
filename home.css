@@ -231,3 +231,6 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .clicker { justify-self: center; }
 @media (max-width: 600px) { .gate { aspect-ratio: auto; min-height: 12rem; } }
 .links a { padding: .6rem 0; }
+
+/* No sideways scrolling past the page. clip, not hidden, so the sticky nav still sticks. */
+html, body { max-width: 100%; overflow-x: clip; }
